@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Detalle propiedad | Rojas Aubone</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <style>
+   <style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    color: #222;
+  }
+
+  .site-header-fixed {
+    position: relative !important;
+    top: auto !important;
+    z-index: 1070 !important;
+    overflow: visible !important;
+  }
+
+  .top-header,
+  .top-icons-right,
+  .dropdown {
+    overflow: visible !important;
+  }
+
+  .top-header {
+    background-color: #b00000;
+    color: #ffffff;
+    position: relative;
+    z-index: 10;
+    padding: 10px 0;
+  }
+
+  .header-row {
+    min-height: 120px;
+  }
+
+  .top-icons-left a,
+  .user-icon-btn {
+    color: #ffffff;
+    font-size: 22px;
+    text-decoration: none;
+  }
+
+  .user-icon-btn {
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: inline-block;
+  }
+
+  .brand-logo {
+    max-height: 58px;
+    width: auto;
+  }
+
+  .brand-text h1 {
+    font-size: 46px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #ffffff;
+  }
+
+  .brand-text p {
+    font-size: 20px;
+    color: #ffffff;
+    margin-top: 8px;
+  }
+
+  .custom-navbar {
+    background-color: #a9a9a9;
+    position: relative;
+    z-index: 1;
+  }
+
+  .custom-navbar .nav-link {
+    color: #222222;
+    font-size: 18px;
+    padding: 14px 16px;
+  }
+
+  .custom-navbar .nav-link:hover,
+  .custom-navbar .nav-link.active {
+    color: #b00000;
+    font-weight: 600;
+  }
+
+  .custom-navbar .navbar-nav {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .user-dropdown-menu {
+    z-index: 99999 !important;
+  }
+
+  .custom-modal {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .modal-header {
+    background-color: #b00000;
+    color: white;
+  }
+
+  .btn-secondary {
+    background-color: #b00000;
+    border-color: #b00000;
+  }
+
+  .btn-secondary:hover {
+    background-color: #8f0000;
+    border-color: #8f0000;
+  }
+
+  .modal-backdrop {
+    z-index: 1050 !important;
+  }
+
+  .modal {
+    z-index: 1060 !important;
+  }
+
+  .detalle-page {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .detalle-content {
+    transition: filter 0.3s ease;
+  }
+
+  .detalle-content.locked {
+    filter: blur(7px);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .detalle-content.auth-pending {
+    visibility: hidden;
+  }
+
+  .access-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.38);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .access-overlay.show {
+    display: flex;
+  }
+
+  .access-box {
+    background: #ffffff;
+    max-width: 520px;
+    width: 100%;
+    border-radius: 18px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    border-top: 8px solid #b00000;
+  }
+
+  .access-box i {
+    font-size: 48px;
+    color: #b00000;
+    margin-bottom: 15px;
+  }
+
+  .access-box h2 {
+    color: #b00000;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .detalle-section {
+    padding: 35px 0;
+  }
+
+  .back-link {
+    color: #b00000;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 22px;
+  }
+
+  /* =========================================================
+     GALERÍA PRINCIPAL - IMÁGENES COMPLETAS SIN RECORTE
+  ========================================================= */
+
+  .gallery-box {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    overflow: hidden;
+  }
+
+  .main-image {
+    width: 100%;
+    min-height: 420px;
+    max-height: 680px;
+    background: #eeeeee;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+  }
+
+  .main-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 680px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    background: #eeeeee;
+  }
+
+  .main-image-placeholder {
+    width: 100%;
+    min-height: 420px;
+    text-align: center;
+    display: grid;
+    place-items: center;
+    color: #b00000;
+    background: linear-gradient(135deg, #b00000, #d8d8d8);
+  }
+
+  .main-image-placeholder i {
+    font-size: 70px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.45);
+    color: white;
+    font-size: 26px;
+    display: grid;
+    place-items: center;
+    z-index: 10;
+    cursor: pointer;
+  }
+
+  .gallery-arrow.left {
+    left: 18px;
+  }
+
+  .gallery-arrow.right {
+    right: 18px;
+  }
+
+  /* =========================================================
+     MINIATURAS - SIN RECORTE
+  ========================================================= */
+
+  .thumbs {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .thumb {
+    flex: 0 0 120px;
+    width: 120px;
+    height: 82px;
+    border-radius: 8px;
+    border: 3px solid transparent;
+    background: #eeeeee;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b00000;
+    font-weight: 700;
+  }
+
+  .thumb.active {
+    border-color: #b00000;
+  }
+
+  .thumb img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    background: #eeeeee;
+  }
+
+  /* =========================================================
+     PANEL DERECHO
+  ========================================================= */
+
+  .info-panel {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    position: sticky;
+    top: 20px;
+  }
+
+  .property-title {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #333333;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .property-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .property-price {
+    font-size: 34px;
+    font-weight: 900;
+    color: #b00000;
+    overflow-wrap: anywhere;
+  }
+
+  .property-reserved-badge {
+    background: #6b0000;
+    color: #ffffff;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .property-expenses {
+    color: #555555;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .update-date {
+    border-top: 1px solid #dddddd;
+    border-bottom: 1px solid #dddddd;
+    padding: 14px 0;
+    text-align: center;
+    color: #555555;
+    margin-bottom: 20px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .chip {
+    background: #f0f0f0;
+    border-radius: 22px;
+    padding: 8px 13px;
+    font-size: 14px;
+    color: #333333;
+  }
+
+  .chip i {
+    color: #b00000;
+    margin-right: 5px;
+  }
+
+  .contact-card {
+    background: #f6f6f6;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 22px;
+  }
+
+  .contact-card h4 {
+    color: #b00000;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .agency-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .agency-logo {
+    width: 120px;
+    height: 90px;
+    background: #d9d9d9;
+    display: grid;
+    place-items: center;
+    color: #b00000;
+    font-weight: 800;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .contact-buttons {
+    display: grid;
+    gap: 10px;
+  }
+
+  .contact-buttons a,
+  .contact-buttons button {
+    border: none;
+    border-radius: 6px;
+    padding: 14px;
+    color: white;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    background: #b00000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+  }
+
+  .contact-buttons .mail {
+    background: #c81010;
+  }
+
+  .contact-buttons .whatsapp-contact {
+    background: #25d366;
+  }
+
+  .contact-buttons .whatsapp-contact:hover {
+    background: #1ebe5d;
+  }
+
+  .contact-buttons .phone {
+    background: #770000;
+  }
+
+  .description-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 26px;
+    margin-top: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  }
+
+  .description-card h3 {
+    color: #b00000;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .description-card p {
+    color: #444444;
+    font-size: 17px;
+    line-height: 1.65;
+    white-space: pre-line;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .feature-item {
+    background: #f5f5f5;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .feature-item i {
+    color: #b00000;
+    margin-right: 8px;
+  }
+
+  .floating-contact {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .floating-contact a {
+    width: 58px;
+    height: 58px;
+    background: #25d366;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    font-size: 26px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  }
+
+  .floating-contact a:hover {
+    background: #1ebe5d;
+  }
+
+  .not-found {
+    background: white;
+    border-radius: 14px;
+    padding: 45px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  }
+
+  .not-found h2 {
+    color: #b00000;
+    font-weight: 800;
+  }
+
+  /* =========================================================
+     RESPONSIVE
+  ========================================================= */
+
+  @media (max-width: 992px) {
+    .info-panel {
+      position: relative;
+      top: auto;
+      margin-top: 24px;
+    }
+
+    .main-image {
+      min-height: 320px;
+      max-height: 560px;
+    }
+
+    .main-image img {
+      max-height: 560px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .brand-text h1 {
+      font-size: 28px;
+    }
+
+    .brand-text p {
+      font-size: 15px;
+    }
+
+    .brand-logo {
+      max-height: 42px;
+    }
+
+    .header-row {
+      min-height: 95px;
+    }
+
+    .welcome-short {
+      display: none !important;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .property-title {
+      font-size: 24px;
+    }
+
+    .property-price {
+      font-size: 28px;
+    }
+
+    .gallery-box {
+      padding: 12px;
+    }
+
+    .main-image {
+      min-height: 260px;
+      max-height: 460px;
+    }
+
+    .main-image img {
+      max-height: 460px;
+    }
+
+    .thumb {
+      flex: 0 0 95px;
+      width: 95px;
+      height: 68px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .detalle-section {
+      padding: 24px 0;
+    }
+
+    .main-image {
+      min-height: 230px;
+      max-height: 380px;
+    }
+
+    .main-image img {
+      max-height: 380px;
+    }
+
+    .thumb {
+      flex: 0 0 82px;
+      width: 82px;
+      height: 60px;
+    }
+
+    .gallery-arrow {
+      width: 42px;
+      height: 42px;
+      font-size: 22px;
+    }
+
+    .gallery-arrow.left {
+      left: 10px;
+    }
+
+    .gallery-arrow.right {
+      right: 10px;
+    }
+  }
+</style>
+
+</head>
+
+<body>
+
+<div class="detalle-page">
+
+  <div class="site-header-fixed">
+
+    <!-- MODAL LOGIN -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal">
+
+          <div class="modal-header">
+            <h5 class="modal-title">Iniciar sesión</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+
+          <div class="modal-body">
+
+            <form id="loginForm">
+              <input type="email" class="form-control mb-3" id="loginEmail" name="loginEmail" placeholder="E-mail" required>
+              <input type="password" class="form-control mb-3" id="loginPassword" name="loginPassword" placeholder="Contraseña" required>
+
+              <button type="submit" class="btn btn-secondary w-100 mb-3">
+                Iniciar sesión
+              </button>
+            </form>
+
+            <p class="text-center mb-3">
+              <a href="#" id="resetPasswordBtn">¿Olvidaste tu contraseña?</a>
+            </p>
+
+            <button type="button" id="googleLoginBtn" class="btn btn-danger w-100 mb-2">
+              Iniciar sesión con Google
+            </button>
+
+            <button type="button" class="btn btn-primary w-100 mb-3">
+              Iniciar sesión con Facebook
+            </button>
+
+            <p class="text-center mb-0">
+              ¿No tenés cuenta?
+              <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerModal">
+                Registrate aquí
+              </a>
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL REGISTRO -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal">
+
+          <div class="modal-header">
+            <h5 class="modal-title">Crear cuenta</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+
+          <div class="modal-body">
+
+            <form id="registerForm">
+              <div class="row">
+                <div class="col-6">
+                  <input type="text" class="form-control mb-3" id="registerFirstName" name="registerFirstName" placeholder="Nombre" required>
+                </div>
+
+                <div class="col-6">
+                  <input type="text" class="form-control mb-3" id="registerLastName" name="registerLastName" placeholder="Apellido" required>
+                </div>
+              </div>
+
+              <input type="email" class="form-control mb-3" id="registerEmail" name="registerEmail" placeholder="E-mail" required>
+              <input type="password" class="form-control mb-3" id="registerPassword" name="registerPassword" placeholder="Contraseña" required>
+              <input type="password" class="form-control mb-3" id="registerPasswordRepeat" name="registerPasswordRepeat" placeholder="Repetir contraseña" required>
+
+              <button type="submit" class="btn btn-secondary w-100 mb-3">
+                Registrarme
+              </button>
+            </form>
+
+            <button type="button" id="googleRegisterBtn" class="btn btn-danger w-100 mb-2">
+              Registrarme con Google
+            </button>
+
+            <button type="button" class="btn btn-primary w-100 mb-3">
+              Registrarme con Facebook
+            </button>
+
+            <p class="text-center mb-0">
+              ¿Ya tenés cuenta?
+              <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal">
+                Iniciar sesión
+              </a>
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="container-fluid">
+        <div class="row align-items-center header-row">
+
+          <div class="col-4 col-md-3 d-flex align-items-center gap-2 top-icons-left">
+            <a href="tel:+543514000000"><i class="bi bi-telephone"></i></a>
+            <a href="mailto:info@rojasaubone.com"><i class="bi bi-envelope"></i></a>
+            <a href="https://wa.me/5493514000000" target="_blank"><i class="bi bi-whatsapp"></i></a>
+          </div>
+
+          <div class="col-4 col-md-6 text-center">
+            <div class="brand-wrapper d-inline-flex align-items-center justify-content-center">
+              <img src="img/logo.png" alt="Logo" class="brand-logo me-2">
+
+              <div class="brand-text text-start">
+                <h1 class="mb-0">ROJAS AUBONE</h1>
+                <p class="mb-0">Servicios Inmobiliarios</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-4 col-md-3 text-end top-icons-right">
+
+            <span id="welcomeMessage" class="welcome-short" style="display:none; color:#ffffff; margin-right:10px;"></span>
+
+            <div class="dropdown d-inline-block">
+
+              <a
+                href="#"
+                id="userDropdownBtn"
+                class="user-icon-btn"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="true"
+                aria-expanded="false"
+              >
+                <i class="bi bi-person"></i>
+              </a>
+
+              <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu" id="userDropdownMenu">
+
+                <li class="guest-option">
+                  <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    Iniciar sesión
+                  </button>
+                </li>
+
+                <li class="guest-option">
+                  <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#registerModal">
+                    Crear cuenta
+                  </button>
+                </li>
+
+                <li class="user-option d-none">
+                  <span class="dropdown-item-text" id="userDisplayName">Usuario</span>
+                </li>
+
+                <li class="user-option d-none">
+                  <button class="dropdown-item" id="logoutBtn">
+                    Cerrar sesión
+                  </button>
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar py-0">
+      <div class="container-fluid nav-container">
+
+        <button
+          class="navbar-toggler my-2"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+          <ul class="navbar-nav mb-2 mb-lg-0 custom-nav-links">
+
+            <li class="nav-item">
+              <a class="nav-link" href="inicio.html">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="oportunidades.html">Oportunidades</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="servicios.html">Servicios</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="equipo.html">Equipo de trabajo</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="catalogo.html">Catalogo</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#contacto">Contacto</a>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- CONTENIDO DETALLE -->
+  <main id="detalleContent" class="detalle-content auth-pending">
+    <section class="detalle-section">
+      <div class="container">
+
+        <a href="catalogo.html" class="back-link">
+          <i class="bi bi-arrow-left"></i>
+          Volver al catálogo
+        </a>
+
+        <div id="detalleContainer"></div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- CARTEL DE ACCESO -->
+  <div id="accessOverlay" class="access-overlay">
+    <div class="access-box">
+      <i class="bi bi-lock-fill"></i>
+
+      <h2>Detalle exclusivo</h2>
+
+      <p>
+        Para acceder al detalle completo de la propiedad debés iniciar sesión o registrarte.
+      </p>
+
+      <div class="d-grid gap-2">
+        <button type="button" class="btn btn-secondary btn-lg" data-bs-toggle="modal" data-bs-target="#registerModal">
+          Registrarme
+        </button>
+
+        <button type="button" class="btn btn-outline-danger btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
+          Ya tengo cuenta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTONES FLOTANTES -->
+  <div class="floating-contact">
+    <a href="https://wa.me/5493514000000" target="_blank" title="WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <a href="mailto:info@rojasaubone.com" title="Email">
+      <i class="bi bi-envelope-fill"></i>
+    </a>
+  </div>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithRedirect,
+    getRedirectResult,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    updateProfile,
+    onAuthStateChanged,
+    signOut,
+    sendPasswordResetEmail,
+    setPersistence,
+    browserLocalPersistence
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore,
+    doc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCuobgykszGdzB-qU86hTTR-ckuuGfmhhw",
+    authDomain: "rojas-inmobiliaria.firebaseapp.com",
+    projectId: "rojas-inmobiliaria",
+    storageBucket: "rojas-inmobiliaria.firebasestorage.app",
+    messagingSenderId: "864650191478",
+    appId: "1:864650191478:web:c906d93ffbe3845b4c3557",
+    measurementId: "G-440FC01RRL"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  /*
+    IMPORTANTE:
+    Usamos la misma base que ya te funcionó en catálogo.
+  */
+  const db = getFirestore(app, "default");
+
+  const googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({
+    prompt: "select_account"
+  });
+
+  const NOMBRE_COLECCION_PROPIEDADES = "propiedades";
+
+  setPersistence(auth, browserLocalPersistence).catch((error) => {
+    console.error("Error configurando persistencia:", error);
+  });
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function getFirstValid(...values) {
+    return values.find(value => value !== undefined && value !== null && value !== "") ?? "";
+  }
+
+  function escapeHTML(texto) {
+    if (texto === null || texto === undefined) return "";
+
+    return String(texto)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function normalizarTexto(valor) {
+    return String(valor || "")
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function textoBonito(texto) {
+    if (!texto) return "";
+
+    return String(texto)
+      .replaceAll("_", " ")
+      .replaceAll("-", " ")
+      .replace(/\b\w/g, letra => letra.toUpperCase());
+  }
+
+  function valorArray(valor) {
+    if (Array.isArray(valor)) return valor;
+    if (!valor) return [];
+    return [valor];
+  }
+
+  function obtenerTipo(propiedad) {
+    return getFirstValid(
+      propiedad.tipo,
+      propiedad.tipoPropiedad,
+      propiedad.propiedad,
+      propiedad.categoria
+    );
+  }
+
+  function obtenerSubtipo(propiedad) {
+    return getFirstValid(
+      propiedad.subtipo,
+      propiedad.subTipo,
+      propiedad.subtipoPropiedad
+    );
+  }
+
+  function obtenerOperacion(propiedad) {
+    return getFirstValid(
+      propiedad.operacion,
+      propiedad["operación"],
+      propiedad.tipoOperacion
+    );
+  }
+
+  function obtenerTitulo(propiedad) {
+    const tipo = textoBonito(obtenerTipo(propiedad));
+    const operacion = textoBonito(obtenerOperacion(propiedad));
+
+    return getFirstValid(
+      propiedad.titulo,
+      propiedad.nombre,
+      propiedad.nombrePropiedad,
+      [tipo, operacion].filter(Boolean).join(" en "),
+      "Propiedad"
+    );
+  }
+
+  function normalizarNumero(valor) {
+    if (valor === null || valor === undefined || valor === "") return null;
+    if (typeof valor === "number") return Number.isFinite(valor) ? valor : null;
+
+    const limpio = String(valor)
+      .replace(/[^\d,.-]/g, "")
+      .trim();
+
+    if (!limpio) return null;
+
+    let numero;
+
+    if (limpio.includes(",")) {
+      numero = Number(limpio.replaceAll(".", "").replace(",", "."));
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(limpio)) {
+      numero = Number(limpio.replaceAll(".", ""));
+    } else {
+      numero = Number(limpio);
+    }
+
+    return Number.isFinite(numero) ? numero : null;
+  }
+
+  function formatearPrecio(propiedad) {
+    const precio = propiedad.precio;
+
+    const moneda = getFirstValid(
+      precio?.moneda,
+      propiedad.moneda,
+      propiedad.precioMoneda,
+      propiedad.currency
+    );
+
+    const valorOriginal = typeof precio === "object"
+      ? getFirstValid(precio?.valor, precio?.monto)
+      : getFirstValid(
+          precio,
+          propiedad.valor,
+          propiedad.monto,
+          propiedad.precioValor,
+          propiedad.price
+        );
+
+    if (valorOriginal === "" || valorOriginal === null || valorOriginal === undefined) {
+      return "Consultar";
+    }
+
+    const numero = normalizarNumero(valorOriginal);
+    const valorFormateado = numero !== null
+      ? numero.toLocaleString("es-AR")
+      : String(valorOriginal);
+
+    const monedaNormalizada = String(moneda || "").toUpperCase();
+
+    if (monedaNormalizada === "USD" || monedaNormalizada === "U$S") return `U$S ${valorFormateado}`;
+    if (monedaNormalizada === "ARS" || monedaNormalizada === "$") return `$ ${valorFormateado}`;
+    if (monedaNormalizada) return `${moneda} ${valorFormateado}`;
+
+    return valorFormateado;
+  }
+
+  function obtenerUbicacion(propiedad) {
+    const direccion = propiedad.direccion || propiedad.ubicacion || {};
+
+    if (typeof direccion === "string") return direccion;
+
+    const calle = getFirstValid(direccion.calle, propiedad.calle);
+    const altura = getFirstValid(direccion.altura, propiedad.altura);
+    const barrio = getFirstValid(direccion.barrio, propiedad.barrio, propiedad.zona);
+    const ciudad = getFirstValid(direccion.ciudad, direccion.localidad, propiedad.ciudad, propiedad.localidad);
+    const provincia = getFirstValid(direccion.provincia, propiedad.provincia);
+
+    const calleCompleta = [calle, altura].filter(Boolean).join(" ");
+
+    return [calleCompleta, barrio, ciudad, provincia]
+      .filter(Boolean)
+      .join(", ") || "Ubicación a consultar";
+  }
+
+  function obtenerDatosPrincipales(propiedad) {
+    return propiedad.datosPrincipales || propiedad.detalles || propiedad.caracteristicasPrincipales || {};
+  }
+
+  function obtenerImagenes(propiedad) {
+    const imagenes = [];
+
+    const portada = getFirstValid(
+      propiedad.imagenPortada,
+      propiedad.portada,
+      propiedad.fotoPortada,
+      propiedad.imagen,
+      propiedad.foto
+    );
+
+    if (portada) imagenes.push(portada);
+
+    const posiblesArrays = [
+      propiedad.fotos,
+      propiedad.imagenes,
+      propiedad.images,
+      propiedad.galeria
+    ].filter(Array.isArray);
+
+    posiblesArrays.forEach(array => {
+      array.forEach(item => {
+        if (typeof item === "string") {
+          imagenes.push(item);
+          return;
+        }
+
+        const url = getFirstValid(
+          item?.url,
+          item?.src,
+          item?.downloadURL,
+          item?.imagen,
+          item?.foto
+        );
+
+        if (url) imagenes.push(url);
+      });
+    });
+
+    return [...new Set(imagenes.filter(Boolean))];
+  }
+
+  function obtenerFeatures(propiedad) {
+    const datos = obtenerDatosPrincipales(propiedad);
+
+    return {
+      dormitorios: getFirstValid(datos.dormitorios, datos.habitaciones, propiedad.dormitorios, propiedad.habitaciones, "Consultar"),
+      banos: getFirstValid(datos.banos, datos.baños, datos.bathrooms, propiedad.banos, propiedad.baños, "Consultar"),
+      ambientes: getFirstValid(datos.ambientes, propiedad.ambientes, "Consultar"),
+      superficieTotal: getFirstValid(datos.superficieTotal, datos.superficie, propiedad.superficieTotal, propiedad.superficie, "Consultar"),
+      superficieCubierta: getFirstValid(datos.superficieCubierta, propiedad.superficieCubierta, ""),
+      cocheras: getFirstValid(datos.cocheras, datos.garages, propiedad.cocheras, propiedad.garages, "Consultar"),
+      antiguedad: getFirstValid(datos.antiguedad, datos.antigüedad, propiedad.antiguedad, propiedad.antigüedad, "Consultar"),
+      operacion: textoBonito(obtenerOperacion(propiedad)) || "Consultar",
+      tipo: textoBonito(obtenerTipo(propiedad)) || "Consultar"
+    };
+  }
+
+  function obtenerChips(propiedad) {
+    const features = obtenerFeatures(propiedad);
+    const chips = [];
+
+    if (features.dormitorios !== "Consultar") chips.push(`${features.dormitorios} dormitorios`);
+    if (features.banos !== "Consultar") chips.push(`${features.banos} baños`);
+    if (features.ambientes !== "Consultar") chips.push(`${features.ambientes} ambientes`);
+    if (features.superficieTotal !== "Consultar") chips.push(`${features.superficieTotal} m²`);
+    if (features.cocheras !== "Consultar") chips.push(`${features.cocheras} cocheras`);
+
+    valorArray(propiedad.caracteristicas).forEach(item => chips.push(textoBonito(item)));
+    valorArray(propiedad.servicios).forEach(item => chips.push(textoBonito(item)));
+    valorArray(propiedad.extras).forEach(item => chips.push(textoBonito(item)));
+    valorArray(propiedad.facilidades).forEach(item => chips.push(textoBonito(item)));
+
+    return [...new Set(chips.filter(Boolean))].slice(0, 12);
+  }
+
+  function formatearFecha(valor) {
+    if (!valor) return "Sin fecha de actualización";
+
+    let fecha = null;
+
+    if (typeof valor?.toDate === "function") {
+      fecha = valor.toDate();
+    } else if (typeof valor?.seconds === "number") {
+      fecha = new Date(valor.seconds * 1000);
+    } else {
+      fecha = new Date(valor);
+    }
+
+    if (!fecha || Number.isNaN(fecha.getTime())) {
+      return "Sin fecha de actualización";
+    }
+
+    return fecha.toLocaleDateString("es-AR");
+  }
+
+  function obtenerFechaActualizacion(propiedad) {
+    return formatearFecha(getFirstValid(
+      propiedad.fechaActualizacion,
+      propiedad.actualizadoEn,
+      propiedad.updatedAt,
+      propiedad.fechaCreacion,
+      propiedad.creadoEn,
+      propiedad.createdAt
+    ));
+  }
+
+  function obtenerDescripcion(propiedad) {
+    return getFirstValid(
+      propiedad.descripcion,
+      propiedad.description,
+      propiedad.detalle,
+      propiedad.observaciones,
+      "Sin descripción cargada."
+    );
+  }
+
+  function obtenerPdf(propiedad) {
+    return getFirstValid(
+      propiedad.pdfUrl,
+      propiedad.pdfURL,
+      propiedad.pdf,
+      propiedad.fichaPdf,
+      propiedad.linkPdf,
+      propiedad.archivoPdf
+    );
+  }
+
+  function getPropertyId() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("id");
+  }
+
+  async function obtenerPropiedadPorId(id) {
+    const ref = doc(db, NOMBRE_COLECCION_PROPIEDADES, id);
+    const snap = await getDoc(ref);
+
+    if (!snap.exists()) return null;
+
+    return {
+      id: snap.id,
+      ...snap.data()
+    };
+  }
+
+  function closeModal(modalId) {
+    const modalElement = $(modalId);
+    if (!modalElement || !window.bootstrap) return;
+
+    bootstrap.Modal.getOrCreateInstance(modalElement).hide();
+  }
+
+  function cerrarTodosLosModales() {
+    closeModal("loginModal");
+    closeModal("registerModal");
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => backdrop.remove());
+    document.body.classList.remove("modal-open");
+    document.body.style.removeProperty("overflow");
+    document.body.style.removeProperty("padding-right");
+  }
+
+  function closeUserDropdown() {
+    const dropdownBtn = $("userDropdownBtn");
+    if (!dropdownBtn || !window.bootstrap) return;
+
+    const dropdownInstance = bootstrap.Dropdown.getInstance(dropdownBtn);
+    if (dropdownInstance) dropdownInstance.hide();
+  }
+
+  function actualizarHeaderUsuario(user) {
+    const welcomeMessage = $("welcomeMessage");
+    const userDisplayName = $("userDisplayName");
+    const guestOptions = document.querySelectorAll(".guest-option");
+    const userOptions = document.querySelectorAll(".user-option");
+
+    if (user) {
+      const name = user.displayName || user.email || "Usuario";
+
+      guestOptions.forEach(option => option.classList.add("d-none"));
+      userOptions.forEach(option => option.classList.remove("d-none"));
+
+      if (welcomeMessage) {
+        welcomeMessage.style.display = "inline";
+        welcomeMessage.textContent = `Bienvenido ${name}`;
+      }
+
+      if (userDisplayName) {
+        userDisplayName.textContent = name;
+      }
+
+      return;
+    }
+
+    guestOptions.forEach(option => option.classList.remove("d-none"));
+    userOptions.forEach(option => option.classList.add("d-none"));
+
+    if (welcomeMessage) {
+      welcomeMessage.style.display = "none";
+      welcomeMessage.textContent = "";
+    }
+
+    if (userDisplayName) {
+      userDisplayName.textContent = "Usuario";
+    }
+  }
+
+  function unlockDetalle(user) {
+    actualizarHeaderUsuario(user);
+    $("detalleContent")?.classList.remove("auth-pending");
+    $("detalleContent")?.classList.remove("locked");
+    $("accessOverlay")?.classList.remove("show");
+    cerrarTodosLosModales();
+    closeUserDropdown();
+  }
+
+  function lockDetalle() {
+    actualizarHeaderUsuario(null);
+    $("detalleContent")?.classList.remove("auth-pending");
+    $("detalleContent")?.classList.add("locked");
+    $("accessOverlay")?.classList.add("show");
+    closeUserDropdown();
+  }
+
+  function renderNotFound(mensaje = "No existe una propiedad cargada con ese ID.") {
+    const container = $("detalleContainer");
+    if (!container) return;
+
+    container.innerHTML = `
+      <div class="not-found">
+        <h2>Propiedad no encontrada</h2>
+        <p>${escapeHTML(mensaje)}</p>
+        <a href="catalogo.html" class="btn btn-secondary">
+          Volver al catálogo
+        </a>
+      </div>
+    `;
+  }
+
+  function renderImage(property, index = 0) {
+    const mainImage = $("mainImage");
+    const thumbs = document.querySelectorAll(".thumb");
+
+    if (!mainImage) return;
+
+    const images = obtenerImagenes(property);
+    const selected = images[index];
+
+    if (selected) {
+      mainImage.innerHTML = `
+        <img src="${escapeHTML(selected)}" alt="${escapeHTML(obtenerTitulo(property))}">
+
+        ${images.length > 1 ? `
+          <button class="gallery-arrow left" id="prevImage" type="button">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+
+          <button class="gallery-arrow right" id="nextImage" type="button">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        ` : ""}
+      `;
+    } else {
+      mainImage.innerHTML = `
+        <div class="main-image-placeholder">
+          <i class="bi bi-house-door-fill"></i>
+          <strong>Rojas Aubone</strong>
+          <div>Imagen de propiedad</div>
+        </div>
+      `;
+    }
+
+    thumbs.forEach(thumb => thumb.classList.remove("active"));
+
+    const activeThumb = document.querySelector(`.thumb[data-index="${index}"]`);
+    if (activeThumb) activeThumb.classList.add("active");
+
+    $("prevImage")?.addEventListener("click", () => {
+      const newIndex = index === 0 ? images.length - 1 : index - 1;
+      renderImage(property, newIndex);
+    });
+
+    $("nextImage")?.addEventListener("click", () => {
+      const newIndex = index === images.length - 1 ? 0 : index + 1;
+      renderImage(property, newIndex);
+    });
+  }
+
+  function renderPropertyDetail(property) {
+    const container = $("detalleContainer");
+
+    if (!container) return;
+
+    if (!property) {
+      renderNotFound();
+      return;
+    }
+
+    console.log("Propiedad encontrada para detalle:", property);
+
+    const titulo = obtenerTitulo(property);
+    const precio = formatearPrecio(property);
+    const ubicacion = obtenerUbicacion(property);
+    const isReserved = Boolean(property.reservado || property.reserved || property.reservado === 'true');
+    const descripcion = obtenerDescripcion(property);
+    const features = obtenerFeatures(property);
+    const chips = obtenerChips(property);
+    const images = obtenerImagenes(property);
+    const pdfUrl = obtenerPdf(property);
+    const fechaActualizacion = obtenerFechaActualizacion(property);
+
+    document.title = `${titulo} | Rojas Aubone`;
+
+    const chipsHTML = chips.length
+      ? chips
+          .map(detail => `
+            <span class="chip">
+              <i class="bi bi-check-circle-fill"></i>${escapeHTML(detail)}
+            </span>
+          `)
+          .join("")
+      : `
+        <span class="chip">
+          <i class="bi bi-check-circle-fill"></i>Propiedad
+        </span>
+      `;
+
+    const thumbsHTML = images.length
+      ? images
+          .map((image, index) => `
+            <div class="thumb ${index === 0 ? "active" : ""}" data-index="${index}">
+              <img src="${escapeHTML(image)}" alt="${escapeHTML(titulo)}">
+            </div>
+          `)
+          .join("")
+      : `
+        <div class="thumb active" data-index="0">
+          <i class="bi bi-house-door-fill"></i>
+        </div>
+      `;
+
+    const whatsappText = encodeURIComponent(
+      `Hola, quiero consultar por esta propiedad: ${titulo}`
+    );
+
+    container.innerHTML = `
+      <div class="row">
+
+        <div class="col-lg-8">
+          <div class="gallery-box">
+            <div class="main-image" id="mainImage"></div>
+
+            <div class="thumbs">
+              ${thumbsHTML}
+            </div>
+          </div>
+
+          <div class="description-card">
+            <h3>Descripción</h3>
+            <p>${escapeHTML(descripcion)}</p>
+
+            <h3 class="mt-4">Características principales</h3>
+
+            <div class="features-grid">
+              <div class="feature-item">
+                <i class="bi bi-house-door-fill"></i>
+                Tipo: ${escapeHTML(features.tipo)}
+              </div>
+
+              <div class="feature-item">
+                <i class="bi bi-tags-fill"></i>
+                Operación: ${escapeHTML(features.operacion)}
+              </div>
+
+              <div class="feature-item">
+                <i class="bi bi-door-open-fill"></i>
+                Dormitorios: ${escapeHTML(features.dormitorios)}
+              </div>
+
+              <div class="feature-item">
+                <i class="bi bi-droplet-fill"></i>
+                Baños: ${escapeHTML(features.banos)}
+              </div>
+
+              <div class="feature-item">
+                <i class="bi bi-grid-fill"></i>
+                Ambientes: ${escapeHTML(features.ambientes)}
+              </div>
+
+              <div class="feature-item">
+                <i class="bi bi-aspect-ratio-fill"></i>
+                Superficie total: ${escapeHTML(features.superficieTotal)}
+              </div>
+
+              ${features.superficieCubierta ? `
+                <div class="feature-item">
+                  <i class="bi bi-rulers"></i>
+                  Superficie cubierta: ${escapeHTML(features.superficieCubierta)}
+                </div>
+              ` : ""}
+
+              <div class="feature-item">
+                <i class="bi bi-car-front-fill"></i>
+                Cocheras: ${escapeHTML(features.cocheras)}
+              </div>
+
+              <div class="feature-item">
+                <i class="bi bi-calendar-check-fill"></i>
+                Antigüedad: ${escapeHTML(features.antiguedad)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <aside class="info-panel">
+            <h1 class="property-title">${escapeHTML(titulo)}</h1>
+
+            <div class="property-price-row">
+              <div class="property-price">
+                ${escapeHTML(precio)}
+              </div>
+              ${isReserved ? `
+                <span class="property-reserved-badge">Reservado</span>
+              ` : ""}
+            </div>
+
+            <div class="property-expenses">
+              ${escapeHTML(ubicacion)}
+            </div>
+
+            <div class="update-date">
+              Última actualización: ${escapeHTML(fechaActualizacion)}
+            </div>
+
+            <div class="chips">
+              ${chipsHTML}
+            </div>
+
+            <div class="contact-card">
+              <h4>Contactar inmobiliaria</h4>
+
+              <div class="agency-box">
+                <div class="agency-logo">
+                  ROJAS<br>AUBONE
+                </div>
+
+                <div>
+                  <strong>Rojas Aubone</strong><br>
+                  Servicios Inmobiliarios
+                </div>
+              </div>
+
+              <div class="contact-buttons">
+                <a class="whatsapp-contact" href="https://wa.me/5493514000000?text=${whatsappText}" target="_blank">
+                  <i class="bi bi-whatsapp"></i>
+                  Consultar por WhatsApp
+                </a>
+
+                <a class="mail" href="mailto:info@rojasaubone.com?subject=${encodeURIComponent("Consulta por propiedad")}&body=${whatsappText}">
+                  <i class="bi bi-envelope-fill"></i>
+                  Enviar email
+                </a>
+
+                <a class="phone" href="tel:+543514000000">
+                  <i class="bi bi-telephone-fill"></i>
+                  Llamar
+                </a>
+
+                ${pdfUrl ? `
+                  <a class="phone" href="${escapeHTML(pdfUrl)}" target="_blank" download>
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                    PDF
+                  </a>
+                ` : ""}
+              </div>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    `;
+
+    document.querySelectorAll(".thumb").forEach(thumb => {
+      thumb.addEventListener("click", () => {
+        const index = Number(thumb.dataset.index || 0);
+        renderImage(property, index);
+      });
+    });
+
+    renderImage(property, 0);
+  }
+
+  async function cargarDetalleDesdeFirebase() {
+    const container = $("detalleContainer");
+
+    if (container) {
+      container.innerHTML = `
+        <div class="not-found">
+          <h2>Cargando propiedad...</h2>
+          <p>Buscando información en la base de datos.</p>
+        </div>
+      `;
+    }
+
+    const id = getPropertyId();
+
+    console.log("ID recibido en detalle:", id);
+
+    if (!id) {
+      renderNotFound("No se recibió ningún ID de propiedad.");
+      return;
+    }
+
+    try {
+      const property = await obtenerPropiedadPorId(id);
+
+      if (!property) {
+        renderNotFound("No existe una propiedad cargada con ese ID en Firestore.");
+        return;
+      }
+
+      renderPropertyDetail(property);
+    } catch (error) {
+      console.error("Error cargando detalle:", error);
+
+      renderNotFound(
+        "No se pudo leer la propiedad desde Firestore. Revisá reglas, nombre de colección o databaseId."
+      );
+    }
+  }
+
+  function traducirErrorFirebase(error) {
+    const code = error?.code || "";
+
+    const mensajes = {
+      "auth/invalid-email": "El email no tiene un formato válido.",
+      "auth/user-not-found": "No existe una cuenta con ese email.",
+      "auth/wrong-password": "La contraseña es incorrecta.",
+      "auth/invalid-credential": "Email o contraseña incorrectos.",
+      "auth/email-already-in-use": "Ya existe una cuenta con ese email.",
+      "auth/weak-password": "La contraseña debe tener al menos 6 caracteres.",
+      "auth/popup-closed-by-user": "Cerraste la ventana de Google antes de terminar.",
+      "auth/popup-blocked": "El navegador bloqueó la ventana emergente de Google."
+    };
+
+    return mensajes[code] || error?.message || "Ocurrió un error inesperado.";
+  }
+
+  async function loginConGoogle() {
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      if (result?.user) {
+        unlockDetalle(result.user);
+        await cargarDetalleDesdeFirebase();
+      }
+    } catch (error) {
+      console.error("Error con popup de Google:", error);
+
+      if (error?.code === "auth/popup-blocked") {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectError) {
+          console.error("Error con redirect de Google:", redirectError);
+          alert("Error con Google: " + traducirErrorFirebase(redirectError));
+          return;
+        }
+      }
+
+      alert("Error con Google: " + traducirErrorFirebase(error));
+    }
+  }
+
+  function inicializarEventosAuth() {
+    $("googleLoginBtn")?.addEventListener("click", loginConGoogle);
+    $("googleRegisterBtn")?.addEventListener("click", loginConGoogle);
+
+    $("loginForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = $("loginEmail")?.value.trim();
+      const password = $("loginPassword")?.value;
+
+      if (!email || !password) {
+        alert("Completá email y contraseña.");
+        return;
+      }
+
+      try {
+        const result = await signInWithEmailAndPassword(auth, email, password);
+
+        $("loginForm")?.reset();
+
+        unlockDetalle(result.user);
+        await cargarDetalleDesdeFirebase();
+      } catch (error) {
+        console.error(error);
+        alert("Error al iniciar sesión: " + traducirErrorFirebase(error));
+      }
+    });
+
+    $("registerForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const firstName = $("registerFirstName")?.value.trim();
+      const lastName = $("registerLastName")?.value.trim();
+      const email = $("registerEmail")?.value.trim();
+      const password = $("registerPassword")?.value;
+      const passwordRepeat = $("registerPasswordRepeat")?.value;
+
+      if (!firstName || !lastName || !email || !password || !passwordRepeat) {
+        alert("Completá todos los campos.");
+        return;
+      }
+
+      if (password !== passwordRepeat) {
+        alert("Las contraseñas no coinciden.");
+        return;
+      }
+
+      if (password.length < 6) {
+        alert("La contraseña debe tener al menos 6 caracteres.");
+        return;
+      }
+
+      try {
+        const result = await createUserWithEmailAndPassword(auth, email, password);
+
+        await updateProfile(result.user, {
+          displayName: `${firstName} ${lastName}`
+        });
+
+        $("registerForm")?.reset();
+
+        unlockDetalle(result.user);
+        await cargarDetalleDesdeFirebase();
+
+        alert("Cuenta creada correctamente.");
+      } catch (error) {
+        console.error(error);
+        alert("Error al registrar: " + traducirErrorFirebase(error));
+      }
+    });
+
+    $("resetPasswordBtn")?.addEventListener("click", async (e) => {
+      e.preventDefault();
+
+      const email = $("loginEmail")?.value.trim();
+
+      if (!email) {
+        alert("Escribí tu email primero.");
+        return;
+      }
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        alert("Te enviamos un correo para restablecer tu contraseña.");
+      } catch (error) {
+        console.error(error);
+        alert("No se pudo enviar el correo: " + traducirErrorFirebase(error));
+      }
+    });
+
+    $("logoutBtn")?.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        lockDetalle();
+      } catch (error) {
+        console.error(error);
+        alert("No se pudo cerrar sesión: " + traducirErrorFirebase(error));
+      }
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    inicializarEventosAuth();
+
+    getRedirectResult(auth).catch((error) => {
+      console.error("Error en redirect de Google:", error);
+      alert("Error con Google: " + traducirErrorFirebase(error));
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        unlockDetalle(user);
+        await cargarDetalleDesdeFirebase();
+      } else {
+        lockDetalle();
+      }
+    });
+  });
+</script>
+
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script type="module" src="auth-nav.js"></script>
+<script type="module" src="account-menu.js"></script>
+
+</body>
+</html>

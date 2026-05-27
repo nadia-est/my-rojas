@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oportunidades | Rojas Aubone</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+
+<style>
+  .site-header-fixed {
+    position: relative !important;
+    top: auto !important;
+    z-index: auto !important;
+    overflow: visible !important;
+  }
+
+  .top-header,
+  .top-icons-right,
+  .dropdown {
+    overflow: visible !important;
+  }
+
+  .top-header {
+    position: relative;
+    z-index: 10;
+  }
+
+  .user-dropdown-menu {
+    z-index: 99999 !important;
+  }
+
+  .custom-navbar {
+    position: relative;
+    z-index: 1;
+  }
+</style>
+
+<div class="site-header-fixed">
+
+<!-- MODAL LOGIN -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+      <div class="modal-header">
+        <h5 class="modal-title">Iniciar sesión</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="loginForm">
+          <input type="email" class="form-control mb-3" id="loginEmail" name="loginEmail" placeholder="E-mail" required>
+          <input type="password" class="form-control mb-3" id="loginPassword" name="loginPassword" placeholder="Contraseña" required>
+
+          <button type="submit" class="btn btn-secondary w-100 mb-3">
+            Iniciar sesión
+          </button>
+        </form>
+
+        <p class="text-center mb-3">
+          <a href="#" id="resetPasswordBtn">¿Olvidaste tu contraseña?</a>
+        </p>
+
+        <button type="button" id="googleLoginBtn" class="btn btn-danger w-100 mb-2">
+          Iniciar sesión con Google
+        </button>
+
+        <button type="button" class="btn btn-primary w-100 mb-3">
+          Iniciar sesión con Facebook
+        </button>
+
+        <p class="text-center">
+          ¿No tenés cuenta?
+          <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerModal">
+            Registrate aquí
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REGISTRO -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+      <div class="modal-header">
+        <h5 class="modal-title">Crear cuenta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="registerForm">
+          <div class="row">
+            <div class="col-6">
+              <input type="text" class="form-control mb-3" id="registerFirstName" name="registerFirstName" placeholder="Nombre" required>
+            </div>
+
+            <div class="col-6">
+              <input type="text" class="form-control mb-3" id="registerLastName" name="registerLastName" placeholder="Apellido" required>
+            </div>
+          </div>
+
+          <input type="email" class="form-control mb-3" id="registerEmail" name="registerEmail" placeholder="E-mail" required>
+          <input type="password" class="form-control mb-3" id="registerPassword" name="registerPassword" placeholder="Contraseña" required>
+          <input type="password" class="form-control mb-3" id="registerPasswordRepeat" name="registerPasswordRepeat" placeholder="Repetir contraseña" required>
+
+          <button type="submit" class="btn btn-secondary w-100 mb-3">
+            Registrarme
+          </button>
+        </form>
+
+        <button type="button" id="googleRegisterBtn" class="btn btn-danger w-100 mb-2">
+          Registrarme con Google
+        </button>
+
+        <button type="button" class="btn btn-primary w-100 mb-3">
+          Registrarme con Facebook
+        </button>
+
+        <p class="text-center">
+          ¿Ya tenés cuenta?
+          <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal">
+            Iniciar sesión
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="top-header">
+  <div class="container-fluid">
+    <div class="row align-items-center header-row">
+
+      <div class="col-4 col-md-3 d-flex align-items-center gap-2 top-icons-left">
+  <a href="tel:+543514000000" style="color: white;">
+    <i class="bi bi-telephone"></i>
+  </a>
+
+  <a href="mailto:info@rojasaubone.com" style="color: white;">
+    <i class="bi bi-envelope"></i>
+  </a>
+
+  <a href="https://wa.me/5493514000000" target="_blank" style="color: white;">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+</div>
+
+      <div class="col-4 col-md-6 text-center">
+        <div class="brand-wrapper d-inline-flex align-items-center justify-content-center">
+          <img src="img/logo.png" alt="Logo" class="brand-logo me-2">
+          <div class="brand-text text-start">
+            <h1 class="mb-0">ROJAS AUBONE</h1>
+            <p class="mb-0">Servicios Inmobiliarios</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-4 col-md-3 text-end top-icons-right">
+
+        <span id="welcomeMessage" style="display:none; color:#ffffff; margin-right:10px;"></span>
+
+        <div class="dropdown d-inline-block">
+
+          <a
+            href="#"
+            id="userDropdownBtn"
+            class="user-icon-btn"
+            data-bs-toggle="dropdown"
+            data-bs-auto-close="true"
+            aria-expanded="false"
+          >
+            <i class="bi bi-person"></i>
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu" id="userDropdownMenu">
+
+            <li class="guest-option">
+              <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#loginModal">
+                Iniciar sesión
+              </button>
+            </li>
+
+            <li class="guest-option">
+              <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#registerModal">
+                Crear cuenta
+              </button>
+            </li>
+
+            <li class="user-option d-none">
+              <span class="dropdown-item-text" id="userDisplayName">Usuario</span>
+            </li>
+
+            <li class="user-option d-none">
+              <button class="dropdown-item" id="logoutBtn">
+                Cerrar sesión
+              </button>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</header>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    updateProfile,
+    onAuthStateChanged,
+    signOut,
+    sendPasswordResetEmail
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCuobgykszGdzB-qU86hTTR-ckuuGfmhhw",
+    authDomain: "rojas-inmobiliaria.firebaseapp.com",
+    projectId: "rojas-inmobiliaria",
+    storageBucket: "rojas-inmobiliaria.firebasestorage.app",
+    messagingSenderId: "864650191478",
+    appId: "1:864650191478:web:c906d93ffbe3845b4c3557",
+    measurementId: "G-440FC01RRL"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+
+  function closeModal(modalId) {
+    const modalElement = document.getElementById(modalId);
+    if (!modalElement) return;
+
+    const modalInstance = bootstrap.Modal.getInstance(modalElement);
+    if (modalInstance) modalInstance.hide();
+  }
+
+  function closeUserDropdown() {
+    const dropdownBtn = document.getElementById("userDropdownBtn");
+    if (!dropdownBtn) return;
+
+    const dropdownInstance = bootstrap.Dropdown.getInstance(dropdownBtn);
+    if (dropdownInstance) dropdownInstance.hide();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
+    const googleRegisterBtn = document.getElementById("googleRegisterBtn");
+
+    const resetPasswordBtn = document.getElementById("resetPasswordBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const welcomeMessage = document.getElementById("welcomeMessage");
+    const userDisplayName = document.getElementById("userDisplayName");
+
+    const guestOptions = document.querySelectorAll(".guest-option");
+    const userOptions = document.querySelectorAll(".user-option");
+
+    function showLoggedUser(user) {
+      guestOptions.forEach(option => option.classList.add("d-none"));
+      userOptions.forEach(option => option.classList.remove("d-none"));
+
+      const name = user.displayName || user.email || "Usuario";
+
+      if (welcomeMessage) {
+        welcomeMessage.style.display = "inline";
+        welcomeMessage.textContent = `Bienvenido ${name}`;
+      }
+
+      if (userDisplayName) {
+        userDisplayName.textContent = name;
+      }
+
+      closeUserDropdown();
+    }
+
+    function showGuestUser() {
+      guestOptions.forEach(option => option.classList.remove("d-none"));
+      userOptions.forEach(option => option.classList.add("d-none"));
+
+      if (welcomeMessage) {
+        welcomeMessage.style.display = "none";
+        welcomeMessage.textContent = "";
+      }
+
+      if (userDisplayName) {
+        userDisplayName.textContent = "Usuario";
+      }
+
+      closeUserDropdown();
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        showLoggedUser(user);
+      } else {
+        showGuestUser();
+      }
+    });
+
+    googleLoginBtn?.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        closeModal("loginModal");
+        closeUserDropdown();
+      } catch (error) {
+        console.error(error);
+        alert("Error con Google: " + error.message);
+      }
+    });
+
+    googleRegisterBtn?.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        closeModal("registerModal");
+        closeUserDropdown();
+      } catch (error) {
+        console.error(error);
+        alert("Error con Google: " + error.message);
+      }
+    });
+
+    loginForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("loginEmail")?.value.trim();
+      const password = document.getElementById("loginPassword")?.value;
+
+      if (!email || !password) {
+        alert("Completá email y contraseña.");
+        return;
+      }
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        closeModal("loginModal");
+        closeUserDropdown();
+        loginForm.reset();
+      } catch (error) {
+        console.error(error);
+        alert("Error al iniciar sesión: " + error.message);
+      }
+    });
+
+    registerForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const firstName = document.getElementById("registerFirstName")?.value.trim();
+      const lastName = document.getElementById("registerLastName")?.value.trim();
+      const email = document.getElementById("registerEmail")?.value.trim();
+      const password = document.getElementById("registerPassword")?.value;
+      const passwordRepeat = document.getElementById("registerPasswordRepeat")?.value;
+
+      if (!firstName || !lastName || !email || !password || !passwordRepeat) {
+        alert("Completá todos los campos.");
+        return;
+      }
+
+      if (password !== passwordRepeat) {
+        alert("Las contraseñas no coinciden.");
+        return;
+      }
+
+      if (password.length < 6) {
+        alert("La contraseña debe tener al menos 6 caracteres.");
+        return;
+      }
+
+      try {
+        const result = await createUserWithEmailAndPassword(auth, email, password);
+
+        await updateProfile(result.user, {
+          displayName: `${firstName} ${lastName}`
+        });
+
+        closeModal("registerModal");
+        closeUserDropdown();
+        registerForm.reset();
+        alert("Cuenta creada correctamente.");
+      } catch (error) {
+        console.error(error);
+        alert("Error al registrar: " + error.message);
+      }
+    });
+
+    resetPasswordBtn?.addEventListener("click", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("loginEmail")?.value.trim();
+
+      if (!email) {
+        alert("Escribí tu email primero.");
+        return;
+      }
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        alert("Te enviamos un correo para restablecer tu contraseña.");
+      } catch (error) {
+        console.error(error);
+        alert("No se pudo enviar el correo: " + error.message);
+      }
+    });
+
+    logoutBtn?.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        closeUserDropdown();
+      } catch (error) {
+        console.error(error);
+        alert("No se pudo cerrar sesión.");
+      }
+    });
+  });
+</script>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg custom-navbar py-0">
+    <div class="container-fluid nav-container">
+
+      <button
+        class="navbar-toggler my-2"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+        <ul class="navbar-nav mb-2 mb-lg-0 custom-nav-links">
+          <li class="nav-item"><a class="nav-link" href="inicio.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="oportunidades.html">Oportunidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="equipo.html">Equipo de trabajo</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogo.html">Catalogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+</div>
+
+  <!-- CONTENIDO -->
+  <main class="page-content">
+
+    <section class="oportunidades-section">
+      <div class="oportunidades-box">
+
+        <h2 class="oportunidades-title">OPORTUNIDADES</h2>
+
+        <div id="oportunidadesCarousel" class="carousel slide" data-bs-ride="false" data-bs-touch="true">
+          <div class="carousel-inner">
+
+            <!-- SLIDE 1 -->
+            <div class="carousel-item active">
+              <div class="cards-row">
+
+                <!-- CARD 1 -->
+                <article class="property-card">
+                  <div class="property-image-wrap">
+                    <img src="img/propiedad1.jpg" alt="Propiedad 1" class="property-image">
+                    <div class="property-tags">
+                      <span class="tag tag-red">Casa</span>
+                      <span class="tag tag-red">Casa</span>
+                      <span class="tag tag-dark">permite mascota</span>
+                    </div>
+                  </div>
+
+                  <div class="property-body">
+                    <p class="property-name">Villa Catalina 3dor Pileta! Divina ALQUILER</p>
+                    <p class="property-small-price">$ 320000</p>
+
+                    <div class="property-actions">
+                      <a href="detalle.html" class="property-icon-btn" aria-label="Ver propiedad">
+                        Ver detalle <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- CARD 2 -->
+                <article class="property-card">
+                  <div class="property-image-wrap">
+                    <img src="img/propiedad2.jpg" alt="Propiedad 2" class="property-image">
+                    <div class="property-tags">
+                      <span class="tag tag-red">Casa</span>
+                      <span class="tag tag-dark">permite mascota</span>
+                    </div>
+                  </div>
+
+                  <div class="property-body">
+                    <p class="property-name">Villa Catalina 3.5 2b Pileta Espectacular!</p>
+                    <p class="property-price">US$ 195.000,00</p>
+                    <p class="property-price-old">US$ 210.000,00</p>
+
+                    <div class="property-actions">
+                      <a href="detalle.html" class="property-icon-btn" aria-label="Ver propiedad">
+                        Ver detalle <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- CARD 3 -->
+                <article class="property-card">
+                  <div class="property-image-wrap">
+                    <img src="img/propiedad3.jpg" alt="Propiedad 3" class="property-image">
+                  </div>
+
+                  <div class="property-body">
+                    <p class="property-name">Villa Belgrano, Housing de Categoría 3d 3b Pile</p>
+                    <p class="property-price">US$ 250.000,00</p>
+
+                    <div class="property-actions">
+                      <a href="detalle.html" class="property-icon-btn" aria-label="Ver propiedad">
+                        Ver detalle <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="carousel-item">
+              <div class="cards-row">
+
+                <article class="property-card">
+                  <div class="property-image-wrap">
+                    <img src="img/propiedad4.jpg" alt="Propiedad 4" class="property-image">
+                    <div class="property-tags">
+                      <span class="tag tag-red">Casa</span>
+                    </div>
+                  </div>
+
+                  <div class="property-body">
+                    <p class="property-name">Casa moderna con patio y cochera</p>
+                    <p class="property-price">US$ 180.000,00</p>
+
+                    <div class="property-actions">
+                      <a href="detalle.html" class="property-icon-btn" aria-label="Ver propiedad">
+                        Ver detalle <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="property-card">
+                  <div class="property-image-wrap">
+                    <img src="img/propiedad5.jpg" alt="Propiedad 5" class="property-image">
+                    <div class="property-tags">
+                      <span class="tag tag-red">Depto</span>
+                    </div>
+                  </div>
+
+                  <div class="property-body">
+                    <p class="property-name">Departamento céntrico 2 dormitorios</p>
+                    <p class="property-price">US$ 96.000,00</p>
+
+                    <div class="property-actions">
+                      <a href="detalle.html" class="property-icon-btn" aria-label="Ver propiedad">
+                        Ver detalle <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="property-card">
+                  <div class="property-image-wrap">
+                    <img src="img/propiedad6.jpg" alt="Propiedad 6" class="property-image">
+                    <div class="property-tags">
+                      <span class="tag tag-red">Lote</span>
+                    </div>
+                  </div>
+
+                  <div class="property-body">
+                    <p class="property-name">Lote en barrio privado excelente ubicación</p>
+                    <p class="property-price">US$ 75.000,00</p>
+
+                    <div class="property-actions">
+                      <a href="detalle.html" class="property-icon-btn" aria-label="Ver propiedad">
+                        Ver detalle <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FLECHAS -->
+          <button class="carousel-control-prev oportunidades-control-prev" type="button" data-bs-target="#oportunidadesCarousel" data-bs-slide="prev">
+            <span class="oportunidades-arrow" aria-hidden="true">
+              <i class="bi bi-chevron-left"></i>
+            </span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+
+          <button class="carousel-control-next oportunidades-control-next" type="button" data-bs-target="#oportunidadesCarousel" data-bs-slide="next">
+            <span class="oportunidades-arrow" aria-hidden="true">
+              <i class="bi bi-chevron-right"></i>
+            </span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+
+          <!-- INDICADORES -->
+          <div class="carousel-indicators oportunidades-indicators">
+            <button type="button" data-bs-target="#oportunidadesCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#oportunidadesCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    
+     <!-- REDES -->
+  <section class="social-section">
+    <div class="social-container">
+      <h2 class="social-title">Elegí bien, elegí ROJAS AUBONE</h2>
+      <p class="social-subtitle">Síguenos en nuestras redes.</p>
+
+      <div class="social-icons">
+        <a href="https://www.instagram.com/" target="_blank" class="social-circle" aria-label="Instagram">
+          <i class="bi bi-instagram"></i>
+        </a>
+
+        <a href="https://rojasaubone.com.ar/" target="_blank" class="social-circle" aria-label="Sitio web">
+          <i class="bi bi-globe"></i>
+        </a>
+
+        <a href="https://www.facebook.com/" target="_blank" class="social-circle" aria-label="Facebook">
+          <i class="bi bi-facebook"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact-footer-section">
+  <div class="contact-footer-container">
+
+    <div class="contact-footer-grid">
+
+      <!-- MAPA -->
+      <div class="contact-map-box">
+        <iframe
+          src="https://www.google.com/maps?q=Galeria%20Precedo%2C%20Av.%20Rafael%20Nu%C3%B1ez%203868%20Local%2030%2C%20C%C3%B3rdoba%2C%20Argentina&z=16&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="contact-info-box">
+        <h2 class="contact-title">¡Contactanos!</h2>
+        <p class="contact-subtitle">Dejanos tu consulta y te responderemos cuanto antes</p>
+
+         <form class="contact-form" id="contactForm">
+  <div class="contact-form-row">
+    <input type="text" id="nombre" placeholder="Nombre" class="contact-input" required>
+    <input type="email" id="correo" placeholder="Correo electrónico" class="contact-input" required>
+  </div>
+
+  <textarea id="mensaje" placeholder="Mensaje" class="contact-textarea" required></textarea>
+
+  <label class="contact-checkbox-row">
+    <input type="checkbox" id="privacidad" class="contact-checkbox" required>
+    <span>
+      Acepto que mis datos serán utilizados con el objetivo de brindarme servicios,
+      productos y asistencia, conformes a la política de privacidad.
+      <a href="#">Política de privacidad</a>
+    </span>
+  </label>
+
+  <button type="submit" class="contact-btn">Enviar consulta</button>
+</form>
+
+        <div class="contact-location-block">
+          <h3 class="contact-location-title">Ubicación</h3>
+
+          <p class="contact-location-text">
+            Galería Precedo, Av. Rafael Núñez 3868 Local 30
+          </p>
+
+          <p class="contact-location-text">
+            Administración
+          </p>
+
+          <p class="contact-location-line">
+            <i class="bi bi-telephone-fill"></i>
+            <span>+54 3517 50-2976</span>
+          </p>
+
+          <p class="contact-location-line">
+            <i class="bi bi-whatsapp"></i>
+            <span>+54 3517 50-2976</span>
+          </p>
+
+          <p class="contact-location-line">
+            <i class="bi bi-envelope-fill"></i>
+            <span>info@rojasaubone.com</span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- WHATSAPP -->
+<a
+  href="#"
+  class="whatsapp-btn"
+  id="whatsappBtn"
+  aria-label="WhatsApp"
+>
+  <i class="bi bi-whatsapp"></i>
+</a>
+<script>
+  const asesores = [
+    {
+      nombre: "Asesor A",
+      telefono: "5493512398847"
+    },
+    {
+      nombre: "Asesor B",
+      telefono: "5493512252402"
+    },
+    {
+      nombre: "Asesor C",
+      telefono: "5493513296379"
+    }
+  ];
+
+  // Fecha donde empieza el ciclo.
+  // En este ejemplo: 2026-05-12 le toca al Asesor A.
+  const fechaBase = "2026-05-12";
+
+  async function obtenerFechaReal() {
+    const respuesta = await fetch(
+      "https://www.timeapi.io/api/Time/current/zone?timeZone=America/Argentina/Cordoba"
+    );
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo obtener la fecha real");
+    }
+
+    const datos = await respuesta.json();
+
+    const anio = datos.year;
+    const mes = String(datos.month).padStart(2, "0");
+    const dia = String(datos.day).padStart(2, "0");
+
+    return `${anio}-${mes}-${dia}`;
+  }
+
+  function calcularAsesor(fechaActual) {
+    const base = new Date(fechaBase + "T00:00:00");
+    const actual = new Date(fechaActual + "T00:00:00");
+
+    const diferenciaDias = Math.floor((actual - base) / (1000 * 60 * 60 * 24));
+
+    const indice = ((diferenciaDias % asesores.length) + asesores.length) % asesores.length;
+
+    return asesores[indice];
+  }
+
+  document.getElementById("whatsappBtn").addEventListener("click", async function(e) {
+    e.preventDefault();
+
+    try {
+      const fechaActual = await obtenerFechaReal();
+      const asesor = calcularAsesor(fechaActual);
+      console.log("Fecha real:", fechaActual);
+console.log("Asesor seleccionado:", asesor);
+
+      const mensaje = `Hola ${asesor.nombre}, quiero hacer una consulta.`;
+
+      const url = `https://wa.me/${asesor.telefono}?text=${encodeURIComponent(mensaje)}`;
+
+      window.open(url, "_blank");
+
+    } catch (error) {
+      alert("No se pudo obtener el asesor del día. Intentá nuevamente.");
+      console.error(error);
+    }
+  });
+</script>
+
+<script>
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const correo = document.getElementById("correo").value;
+    const mensaje = document.getElementById("mensaje").value;
+    const privacidad = document.getElementById("privacidad").checked;
+
+    if (!privacidad) {
+      alert("Debés aceptar la política de privacidad.");
+      return;
+    }
+
+    const telefono = "5493512398847";
+
+    const texto = `Hola, soy ${nombre}.
+Mi correo es: ${correo}
+
+Consulta:
+${mensaje}`;
+
+    const url = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
+
+    window.open(url, "_blank");
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="oportunidades.js"></script>
+<script type="module" src="auth-nav.js"></script>
+<script type="module" src="account-menu.js"></script>
+</body>
+
+
+</html>

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Rojas Aubone</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      color: #222;
+    }
+
+    .site-header-fixed {
+      position: relative !important;
+      top: auto !important;
+      z-index: 1070 !important;
+      overflow: visible !important;
+    }
+
+    .top-header,
+    .top-icons-right,
+    .dropdown {
+      overflow: visible !important;
+    }
+
+    .top-header {
+      background-color: #b00000;
+      color: #ffffff;
+      position: relative;
+      z-index: 10;
+      padding: 10px 0;
+    }
+
+    .header-row {
+      min-height: 120px;
+    }
+
+    .top-icons-left a,
+    .user-icon-btn {
+      color: #ffffff;
+      font-size: 22px;
+      text-decoration: none;
+    }
+
+    .user-icon-btn {
+      border: 2px solid #ffffff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: inline-block;
+    }
+
+    .brand-wrapper {
+      color: #ffffff;
+    }
+
+    .brand-logo {
+      max-height: 58px;
+      width: auto;
+    }
+
+    .brand-text h1 {
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .brand-text p {
+      font-size: 20px;
+      color: #ffffff;
+      margin-top: 8px;
+    }
+
+    .custom-navbar {
+      background-color: #a9a9a9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .custom-navbar .nav-link {
+      color: #222222;
+      font-size: 18px;
+      padding: 14px 16px;
+    }
+
+    .custom-navbar .nav-link:hover,
+    .custom-navbar .nav-link.active {
+      color: #b00000;
+      font-weight: 600;
+    }
+
+    .custom-navbar .navbar-nav {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .user-dropdown-menu {
+      z-index: 99999 !important;
+    }
+
+    .custom-modal {
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background-color: #b00000;
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: #b00000;
+      border-color: #b00000;
+    }
+
+    .btn-secondary:hover {
+      background-color: #8f0000;
+      border-color: #8f0000;
+    }
+
+    .catalogo-page {
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .catalogo-content {
+      transition: filter 0.3s ease, opacity 0.3s ease;
+    }
+
+    .catalogo-content.locked {
+      filter: blur(7px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .catalogo-content.auth-pending {
+      visibility: hidden;
+    }
+
+    .access-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .access-overlay.show {
+      display: flex;
+    }
+
+    .modal-backdrop {
+      z-index: 1050 !important;
+    }
+
+    .modal {
+      z-index: 1060 !important;
+    }
+
+    .access-box {
+      background: #ffffff;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+      border-top: 8px solid #b00000;
+    }
+
+    .access-box i {
+      font-size: 48px;
+      color: #b00000;
+      margin-bottom: 15px;
+    }
+
+    .access-box h2 {
+      color: #b00000;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .access-box p {
+      color: #555555;
+      font-size: 17px;
+      margin-bottom: 24px;
+    }
+
+    .catalogo-hero {
+      background: #ffffff;
+      padding: 48px 20px;
+      text-align: center;
+      border-bottom: 1px solid #dddddd;
+    }
+
+    .catalogo-hero h2 {
+      color: #b00000;
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .catalogo-hero p {
+      color: #555555;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .catalogo-section {
+      padding: 42px 0;
+    }
+
+    .catalogo-tools {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      margin-bottom: 28px;
+    }
+
+    .property-card {
+      background: #ffffff;
+      border-radius: 15px;
+      overflow: hidden;
+      height: 100%;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #eeeeee;
+    }
+
+    .property-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+    }
+
+    .property-image {
+      height: 210px;
+      background: linear-gradient(135deg, #b00000, #d9d9d9);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .property-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .property-image-placeholder {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .property-image-placeholder i {
+      font-size: 44px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .property-badge {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      background: #b00000;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .property-badge-bottom {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      background: #6b0000; /* darker red */
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .property-body {
+      padding: 20px;
+    }
+
+    .property-title {
+      color: #333333;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      min-height: 75px;
+      margin-bottom: 12px;
+    }
+
+    .property-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .property-price {
+      color: #b00000;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .property-reserved-badge {
+      background: #6b0000;
+      color: #ffffff;
+      border-radius: 30px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .property-location {
+      color: #555555;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .property-location i {
+      color: #b00000;
+      margin-right: 6px;
+    }
+
+    .property-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .property-chip {
+      background: #f1f1f1;
+      color: #333333;
+      border-radius: 20px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .property-footer {
+      border-top: 1px solid #eeeeee;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .agency {
+      font-weight: 700;
+      font-size: 14px;
+      color: #444444;
+    }
+
+    .view-more {
+      color: #b00000;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .catalogo-empty {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      color: #666666;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .floating-contact {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .floating-contact a {
+      width: 58px;
+      height: 58px;
+      background: #25d366;
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 26px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+
+    .floating-contact a:hover {
+      background: #1ebe5d;
+    }
+
+    @media (max-width: 768px) {
+      .brand-text h1 {
+        font-size: 28px;
+      }
+
+      .brand-text p {
+        font-size: 15px;
+      }
+
+      .brand-logo {
+        max-height: 42px;
+      }
+
+      .header-row {
+        min-height: 95px;
+      }
+
+      .catalogo-hero h2 {
+        font-size: 31px;
+      }
+
+      .property-title {
+        min-height: auto;
+      }
+
+      .welcome-short {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="catalogo-page">
+
+  <div class="site-header-fixed">
+
+ <!-- MODAL LOGIN -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Iniciar sesión</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="loginForm">
+          <input
+            type="email"
+            class="form-control mb-3"
+            id="loginEmail"
+            name="loginEmail"
+            placeholder="E-mail"
+            required
+          >
+
+          <input
+            type="password"
+            class="form-control mb-3"
+            id="loginPassword"
+            name="loginPassword"
+            placeholder="Contraseña"
+            required
+          >
+
+          <button type="submit" class="btn btn-secondary w-100 mb-3">
+            Iniciar sesión
+          </button>
+        </form>
+
+        <p class="text-center mb-3">
+          <a href="#" id="resetPasswordBtn">¿Olvidaste tu contraseña?</a>
+        </p>
+
+        <button type="button" id="googleLoginBtn" class="btn btn-danger w-100 mb-2">
+          Iniciar sesión con Google
+        </button>
+
+        <button type="button" class="btn btn-primary w-100 mb-3">
+          Iniciar sesión con Facebook
+        </button>
+
+        <p class="text-center mb-0">
+          ¿No tenés cuenta?
+          <a href="#" id="goToRegisterModal">
+            Registrate aquí
+          </a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REGISTRO -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Crear cuenta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="registerForm">
+
+          <div class="row">
+            <div class="col-6">
+              <input
+                type="text"
+                class="form-control mb-3"
+                id="registerFirstName"
+                name="registerFirstName"
+                placeholder="Nombre"
+                required
+              >
+            </div>
+
+            <div class="col-6">
+              <input
+                type="text"
+                class="form-control mb-3"
+                id="registerLastName"
+                name="registerLastName"
+                placeholder="Apellido"
+                required
+              >
+            </div>
+          </div>
+
+          <input
+            type="email"
+            class="form-control mb-3"
+            id="registerEmail"
+            name="registerEmail"
+            placeholder="E-mail"
+            required
+          >
+
+          <input
+            type="password"
+            class="form-control mb-3"
+            id="registerPassword"
+            name="registerPassword"
+            placeholder="Contraseña"
+            required
+          >
+
+          <input
+            type="password"
+            class="form-control mb-3"
+            id="registerPasswordRepeat"
+            name="registerPasswordRepeat"
+            placeholder="Repetir contraseña"
+            required
+          >
+
+          <button type="submit" class="btn btn-secondary w-100 mb-3">
+            Registrarme
+          </button>
+        </form>
+
+        <button type="button" id="googleRegisterBtn" class="btn btn-danger w-100 mb-2">
+          Registrarme con Google
+        </button>
+
+        <p class="text-center mb-0">
+          ¿Ya tenés cuenta?
+          <a href="#" id="goToLoginModal">
+            Iniciar sesión
+          </a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="container-fluid">
+        <div class="row align-items-center header-row">
+
+          <div class="col-4 col-md-3 d-flex align-items-center gap-2 top-icons-left">
+            <a href="tel:+543514000000"><i class="bi bi-telephone"></i></a>
+            <a href="mailto:info@rojasaubone.com"><i class="bi bi-envelope"></i></a>
+            <a href="https://wa.me/5493514000000" target="_blank"><i class="bi bi-whatsapp"></i></a>
+          </div>
+
+          <div class="col-4 col-md-6 text-center">
+            <div class="brand-wrapper d-inline-flex align-items-center justify-content-center">
+              <img src="img/logo.png" alt="Logo" class="brand-logo me-2">
+
+              <div class="brand-text text-start">
+                <h1 class="mb-0">ROJAS AUBONE</h1>
+                <p class="mb-0">Servicios Inmobiliarios</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-4 col-md-3 text-end top-icons-right">
+
+            <span id="welcomeMessage" class="welcome-short" style="display:none; color:#ffffff; margin-right:10px;"></span>
+
+            <div class="dropdown d-inline-block">
+
+              <a href="#" id="userDropdownBtn" class="user-icon-btn" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
+                <i class="bi bi-person"></i>
+              </a>
+
+              <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu" id="userDropdownMenu">
+
+                <li class="guest-option">
+                  <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    Iniciar sesión
+                  </button>
+                </li>
+
+                <li class="guest-option">
+                  <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#registerModal">
+                    Crear cuenta
+                  </button>
+                </li>
+
+                <li class="user-option d-none">
+                  <span class="dropdown-item-text" id="userDisplayName">Usuario</span>
+                </li>
+
+                <li class="user-option d-none">
+                  <button class="dropdown-item" id="logoutBtn">
+                    Cerrar sesión
+                  </button>
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar py-0">
+      <div class="container-fluid nav-container">
+
+        <button class="navbar-toggler my-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+
+          <ul class="navbar-nav mb-2 mb-lg-0 custom-nav-links">
+
+            <li class="nav-item">
+              <a class="nav-link" href="inicio.html">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="oportunidades.html">Oportunidades</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="servicios.html">Servicios</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="equipo.html">Equipo de trabajo</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="catalogo.html">Catalogo</a>
+            </li>
+
+          </ul>
+
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- CONTENIDO CON BLUR SI NO HAY SESIÓN -->
+  <main id="catalogoContent" class="catalogo-content auth-pending">
+
+    <section class="catalogo-hero">
+      <h2>Catálogo de propiedades</h2>
+      <p>Propiedades publicadas por Rojas Aubone Servicios Inmobiliarios</p>
+    </section>
+
+    <section class="catalogo-section">
+      <div class="container">
+
+        <div class="catalogo-tools">
+          <div class="row g-3 align-items-center">
+
+            <div class="col-md-6">
+              <input
+                type="text"
+                id="searchInput"
+                class="form-control"
+                placeholder="Buscar por zona, tipo, precio o descripción..."
+              >
+            </div>
+
+            <div class="col-md-3">
+              <select id="typeFilter" class="form-select">
+                <option value="todos">Todos los tipos</option>
+                <option value="casa">Casas</option>
+                <option value="departamento">Departamentos</option>
+                <option value="duplex">Dúplex</option>
+                <option value="terreno">Terrenos</option>
+                <option value="local_comercial">Locales</option>
+                <option value="ph">PH</option>
+                <option value="galpon">Galpones</option>
+                <option value="oficina">Oficinas</option>
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <select id="operationFilter" class="form-select">
+                <option value="todos">Todas las operaciones</option>
+                <option value="venta">Venta</option>
+                <option value="alquiler">Alquiler</option>
+                <option value="temporario">Temporario</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="row g-4" id="propertiesContainer">
+          <div class="col-12">
+            <div class="catalogo-empty">Iniciá sesión para ver las propiedades.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CARTEL DE ACCESO -->
+  <div id="accessOverlay" class="access-overlay">
+    <div class="access-box">
+      <i class="bi bi-lock-fill"></i>
+
+      <h2>Catálogo exclusivo</h2>
+
+      <p>
+        Para acceder al catálogo completo de propiedades debés iniciar sesión o registrarte.
+      </p>
+
+     <div class="d-grid gap-2">
+  <button type="button" class="btn btn-secondary btn-lg" id="openRegisterModalBtn">
+    Registrarme
+  </button>
+
+  <button type="button" class="btn btn-outline-danger btn-lg" id="openLoginModalBtn">
+    Ya tengo cuenta
+  </button>
+</div>
+    </div>
+  </div>
+
+  <!-- BOTONES FLOTANTES -->
+  <div class="floating-contact">
+    <!-- WHATSAPP -->
+<a
+  href="#"
+  class="whatsapp-btn"
+  id="whatsappBtn"
+  aria-label="WhatsApp"
+>
+  <i class="bi bi-whatsapp"></i>
+</a>
+<script>
+  const asesores = [
+    {
+      nombre: "Asesor A",
+      telefono: "5493512398847"
+    },
+    {
+      nombre: "Asesor B",
+      telefono: "5493512252402"
+    },
+    {
+      nombre: "Asesor C",
+      telefono: "5493513296379"
+    }
+  ];
+
+  // Fecha donde empieza el ciclo.
+  // En este ejemplo: 2026-05-12 le toca al Asesor A.
+  const fechaBase = "2026-05-12";
+
+  async function obtenerFechaReal() {
+    const respuesta = await fetch(
+      "https://www.timeapi.io/api/Time/current/zone?timeZone=America/Argentina/Cordoba"
+    );
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo obtener la fecha real");
+    }
+
+    const datos = await respuesta.json();
+
+    const anio = datos.year;
+    const mes = String(datos.month).padStart(2, "0");
+    const dia = String(datos.day).padStart(2, "0");
+
+    return `${anio}-${mes}-${dia}`;
+  }
+
+  function calcularAsesor(fechaActual) {
+    const base = new Date(fechaBase + "T00:00:00");
+    const actual = new Date(fechaActual + "T00:00:00");
+
+    const diferenciaDias = Math.floor((actual - base) / (1000 * 60 * 60 * 24));
+
+    const indice = ((diferenciaDias % asesores.length) + asesores.length) % asesores.length;
+
+    return asesores[indice];
+  }
+
+  document.getElementById("whatsappBtn").addEventListener("click", async function(e) {
+    e.preventDefault();
+
+    try {
+      const fechaActual = await obtenerFechaReal();
+      const asesor = calcularAsesor(fechaActual);
+      console.log("Fecha real:", fechaActual);
+console.log("Asesor seleccionado:", asesor);
+
+      const mensaje = `Hola ${asesor.nombre}, quiero hacer una consulta.`;
+
+      const url = `https://wa.me/${asesor.telefono}?text=${encodeURIComponent(mensaje)}`;
+
+      window.open(url, "_blank");
+
+    } catch (error) {
+      alert("No se pudo obtener el asesor del día. Intentá nuevamente.");
+      console.error(error);
+    }
+  });
+</script>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="catalogo.js"></script>
+<script type="module" src="auth-nav.js"></script>
+<script type="module" src="account-menu.js"></script>
+
+</body>
+</html>

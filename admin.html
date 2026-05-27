@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Admin Propiedades | Rojas Aubone</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <!-- CSS Admin -->
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="inicio.css">
+</head>
+
+<body>
+
+  <!-- HEADER ADMIN -->
+  <header class="admin-header">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="admin-brand">
+        <span class="admin-logo">RA</span>
+        <div>
+          <h1>Panel de propiedades</h1>
+          <p>Rojas Aubone Servicios Inmobiliarios</p>
+        </div>
+      </div>
+
+      <div class="top-icons-right">
+        <span id="welcomeMessage" style="display:none; color:#ffffff; margin-right:10px;"></span>
+
+        <div class="dropdown d-inline-block">
+          <a
+            href="#"
+            id="userDropdownBtn"
+            class="user-icon-btn"
+            data-bs-toggle="dropdown"
+            data-bs-auto-close="true"
+            aria-expanded="false"
+          >
+            <i class="bi bi-person"></i>
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu" id="userDropdownMenu">
+            <li class="user-option d-none">
+              <span class="dropdown-item-text" id="userDisplayName">Usuario</span>
+            </li>
+
+            <li class="user-option d-none">
+              <button class="dropdown-item" id="logoutBtn">
+                Cerrar sesiÃ³n
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+<nav class="navbar navbar-expand-lg custom-navbar py-0">
+  <div class="container-fluid nav-container">
+
+    <button
+      class="navbar-toggler my-2"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+      <ul class="navbar-nav mb-2 mb-lg-0 custom-nav-links">
+        <li class="nav-item"><a class="nav-link" href="inicio.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="oportunidades.html">Oportunidades</a></li>
+        <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="equipo.html">Equipo de trabajo</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catalogo</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <!-- LOGIN -->
+  <section class="admin-login d-none" id="loginSection">
+    <div class="login-card">
+      <h2>Acceso privado</h2>
+      <p>Ingresá con una cuenta autorizada para administrar propiedades.</p>
+
+      <button class="btn-google" id="btnLoginGoogle">
+        <i class="bi bi-google"></i>
+        Ingresar con Google
+      </button>
+    </div>
+  </section>
+
+  <!-- PANEL ADMIN -->
+  <main class="admin-main d-none" id="adminPanel">
+    <div class="container">
+
+      <div class="admin-top">
+        <div>
+          <h2>CRUD de propiedades</h2>
+          <p>Cargá, editá o eliminá propiedades del catálogo.</p>
+        </div>
+
+        <button class="btn-new" id="btnNuevaPropiedad">
+          <i class="bi bi-plus-circle"></i>
+          Nueva propiedad
+        </button>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- FORMULARIO -->
+        <div class="col-lg-8">
+          <form class="property-form" id="propertyForm">
+
+            <h3>Datos principales</h3>
+
+            <div class="form-grid">
+              <div>
+                <label>Operación</label>
+                <select id="operacion" required>
+                  <option value="">Seleccionar</option>
+                  <option value="venta">Venta</option>
+                  <option value="alquiler">Alquiler</option>
+                  <option value="temporario">Alquiler temporario</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Tipo de propiedad</label>
+                <select id="tipoPropiedad" required>
+                  <option value="">Seleccionar</option>
+                  <option value="casa">Casa</option>
+                  <option value="departamento">Departamento</option>
+                  <option value="terreno">Terreno</option>
+                  <option value="ph">PH</option>
+                  <option value="galpon">Galpón</option>
+                  <option value="parcela">Parcela</option>
+                  <option value="cama_nautica">Cama náutica</option>
+                  <option value="campo">Campo</option>
+                  <option value="consultorio">Consultorio</option>
+                  <option value="deposito">Depósito</option>
+                  <option value="edificio">Edificio</option>
+                  <option value="fondo_comercio">Fondo de comercio</option>
+                  <option value="garage">Garage / Cochera</option>
+                  <option value="hotel">Hotel</option>
+                  <option value="local_comercial">Local comercial</option>
+                  <option value="oficina">Oficina comercial</option>
+                  <option value="quinta">Quinta vacacional</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Subtipo</label>
+                <select id="subtipo">
+                  <option value="">Seleccionar</option>
+                  <option value="barrio_privado">Barrio privado</option>
+                  <option value="barrio_controlado">Barrio con acceso controlado</option>
+                  <option value="cabana">Cabaña</option>
+                  <option value="casa_playa">Casa de playa</option>
+                  <option value="chalet">Chalet</option>
+                  <option value="condominio">Condominio</option>
+                  <option value="duplex">Dúplex</option>
+                  <option value="prefabricada">Prefabricada</option>
+                  <option value="triplex">Tríplex</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Título de la publicación</label>
+                <input type="text" id="titulo" placeholder="Ej: Casa en Villa Belgrano" required>
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-top:10px">
+              <div>
+                <label><input type="checkbox" id="reservado"> Reservado</label>
+              </div>
+            </div>
+
+            <h3>Ubicación</h3>
+
+            <div class="form-grid">
+              <input type="text" id="calle" placeholder="Calle">
+              <input type="text" id="altura" placeholder="Altura / número">
+              <input type="text" id="codigoPostal" placeholder="Código postal">
+              <input type="text" id="ciudad" placeholder="Ciudad">
+              <input type="text" id="provincia" placeholder="Provincia">
+            </div>
+
+            <h3>Medidas y ambientes</h3>
+
+            <div class="form-grid">
+              <input type="number" id="superficieTotal" placeholder="Superficie total m²">
+              <input type="number" id="superficieCubierta" placeholder="Superficie cubierta m²">
+              <input type="number" id="antiguedad" placeholder="Antigüedad en años">
+              <input type="number" id="ambientes" placeholder="Ambientes">
+              <input type="number" id="dormitorios" placeholder="Dormitorios">
+              <input type="number" id="banos" placeholder="Baños">
+              <input type="number" id="toilettes" placeholder="Toilettes">
+              <input type="number" id="cocheras" placeholder="Cocheras">
+            </div>
+
+            <h3>Características adicionales</h3>
+
+            <div class="chips-group" data-group="caracteristicas">
+              <button type="button" data-value="balcon">Balcón</button>
+              <button type="button" data-value="cocina">Cocina</button>
+              <button type="button" data-value="comedor">Comedor</button>
+              <button type="button" data-value="lavadero">Lavadero</button>
+              <button type="button" data-value="living">Living</button>
+              <button type="button" data-value="living_comedor">Living comedor</button>
+              <button type="button" data-value="baulera">Baulera</button>
+              <button type="button" data-value="comedor_diario">Comedor diario</button>
+              <button type="button" data-value="dependencia_servicio">Dependencia de servicio</button>
+              <button type="button" data-value="dormitorio_suite">Dormitorio en suite</button>
+              <button type="button" data-value="escritorio">Escritorio</button>
+              <button type="button" data-value="hall">Hall</button>
+              <button type="button" data-value="jardin">Jardín</button>
+              <button type="button" data-value="patio">Patio</button>
+              <button type="button" data-value="sotano">Sótano</button>
+              <button type="button" data-value="terraza">Terraza</button>
+              <button type="button" data-value="vestidor">Vestidor</button>
+            </div>
+
+            <h3>Servicios</h3>
+
+            <div class="chips-group" data-group="servicios">
+              <button type="button" data-value="ascensor">Ascensor</button>
+              <button type="button" data-value="encargado">Encargado</button>
+              <button type="button" data-value="internet">Internet</button>
+              <button type="button" data-value="laundry">Laundry</button>
+              <button type="button" data-value="ropa_cama">Ropa de cama</button>
+              <button type="button" data-value="limpieza">Servicio de limpieza</button>
+              <button type="button" data-value="caja_fuerte">Caja fuerte</button>
+              <button type="button" data-value="toallas">Toallas</button>
+            </div>
+
+            <h3>Extras / equipamiento</h3>
+
+            <div class="chips-group" data-group="extras">
+              <button type="button" data-value="aire_acondicionado">Aire acondicionado</button>
+              <button type="button" data-value="amoblado">Amoblado</button>
+              <button type="button" data-value="calefaccion">Calefacción</button>
+              <button type="button" data-value="quincho">Quincho</button>
+              <button type="button" data-value="sum">SUM</button>
+              <button type="button" data-value="vigilancia">Vigilancia</button>
+              <button type="button" data-value="alarma">Alarma</button>
+              <button type="button" data-value="caldera">Caldera</button>
+              <button type="button" data-value="cancha_deportes">Cancha de deportes</button>
+              <button type="button" data-value="cocina_equipada">Cocina equipada</button>
+              <button type="button" data-value="frigobar">Frigobar</button>
+              <button type="button" data-value="lavarropas">Lavarropas</button>
+              <button type="button" data-value="lavavajillas">Lavavajillas</button>
+              <button type="button" data-value="microondas">Microondas</button>
+              <button type="button" data-value="sauna">Sauna</button>
+              <button type="button" data-value="secarropas">Secarropas</button>
+              <button type="button" data-value="termotanque">Termotanque</button>
+            </div>
+
+            <h3>Facilidades / amenities</h3>
+
+            <div class="chips-group" data-group="facilidades">
+              <button type="button" data-value="apto_profesional">Apto profesional</button>
+              <button type="button" data-value="gym">Gym</button>
+              <button type="button" data-value="parrilla">Parrilla</button>
+              <button type="button" data-value="apto_mascotas">Apto mascotas</button>
+              <button type="button" data-value="pileta">Pileta</button>
+              <button type="button" data-value="solarium">Solarium</button>
+              <button type="button" data-value="sala_descanso">Sala para descansar</button>
+              <button type="button" data-value="hidromasaje">Hidromasaje</button>
+              <button type="button" data-value="salon_juegos">Salón de juegos</button>
+              <button type="button" data-value="uso_comercial">Uso comercial</button>
+            </div>
+
+            <h3>Detalles de propiedad</h3>
+
+            <div class="form-grid">
+              <select id="luminosidad">
+                <option value="">Luminosidad</option>
+                <option value="luminoso">Luminoso</option>
+                <option value="muy_luminoso">Muy luminoso</option>
+              </select>
+
+              <select id="orientacion">
+                <option value="">Orientación</option>
+                <option value="norte">Norte</option>
+                <option value="sur">Sur</option>
+                <option value="este">Este</option>
+                <option value="oeste">Oeste</option>
+                <option value="noreste">Noreste</option>
+                <option value="noroeste">Noroeste</option>
+                <option value="sudeste">Sudeste</option>
+                <option value="sudoeste">Sudoeste</option>
+              </select>
+
+              <input type="number" id="plantas" placeholder="Cantidad de plantas">
+              <input type="number" id="pisosEdificio" placeholder="Pisos del edificio">
+              <input type="number" id="departamentosPorPiso" placeholder="Deptos por piso">
+
+              <select id="disposicion">
+                <option value="">Disposición</option>
+                <option value="frente">Frente</option>
+                <option value="contrafrente">Contrafrente</option>
+                <option value="interno">Interno</option>
+                <option value="lateral">Lateral</option>
+              </select>
+
+              <select id="cocheraCubierta">
+                <option value="">Cobertura cochera</option>
+                <option value="cubierta">Cubierta</option>
+                <option value="descubierta">Descubierta</option>
+                <option value="semicubierta">Semicubierta</option>
+              </select>
+            </div>
+
+            <h3>Valor</h3>
+
+            <div class="form-grid">
+              <select id="moneda">
+                <option value="USD">Dólares</option>
+                <option value="ARS">Pesos</option>
+              </select>
+
+              <input type="number" id="precio" placeholder="Precio">
+              <input type="number" id="expensas" placeholder="Expensas">
+            </div>
+
+            <h3>Descripción</h3>
+
+            <textarea id="descripcion" placeholder="Escribí la descripción completa de la propiedad"></textarea>
+
+            <h3>Fotos y video</h3>
+
+            <div class="form-grid">
+              <div>
+                <label>Foto principal</label>
+                <input type="file" id="fotoPortada" accept="image/*">
+              </div>
+
+              <div>
+                <label>Fotos adicionales, máximo 44</label>
+                <input type="file" id="fotosAdicionales" accept="image/*" multiple>
+                <div id="fotosAdicionalesInfo" class="mt-2 small text-muted">0 fotos cargadas</div>
+                <div id="previewAdicionales" class="preview-grid mt-2"></div>
+              </div>
+
+              <div>
+                <label>Video de YouTube</label>
+                <input type="url" id="videoYoutube" placeholder="https://youtube.com/...">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-save">
+                <i class="bi bi-save"></i>
+                Guardar propiedad
+              </button>
+
+              <button type="button" class="btn-clear" id="btnLimpiar">
+                Limpiar
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- LISTADO -->
+        <div class="col-lg-4">
+          <aside class="property-list-box">
+            <h3>Propiedades cargadas</h3>
+
+            <div id="propertyList" class="property-list">
+              <p class="empty-list">Todavía no hay propiedades cargadas.</p>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="admin.js" type="module"></script>
+  <script src="auth-nav.js" type="module"></script>
+  <script src="account-menu.js" type="module"></script>
+</body>
+</html>
